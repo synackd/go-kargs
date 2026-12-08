@@ -11,6 +11,21 @@
   "schedule": [
     "before 6am on monday"
   ],
+  "postUpdateOptions": [
+    "gomodTidy"
+  ],
+  "customManagers": [
+    {
+      "description": "Track tool versions annotated with a '# renovate:' comment in workflows.",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z-]+?) depName=(?<depName>[^\\s]+?)\\s+[a-z-]+: (?<currentValue>\\S+)"
+      ]
+    }
+  ],
   "packageRules": [
     {
       "description": "Group Go module updates into a single PR.",
@@ -20,9 +35,10 @@
       "groupName": "Go modules"
     },
     {
-      "description": "Group GitHub Actions updates into a single PR.",
+      "description": "Group GitHub Actions updates (and workflow tool versions) into a single PR.",
       "matchManagers": [
-        "github-actions"
+        "github-actions",
+        "custom.regex"
       ],
       "groupName": "GitHub Actions"
     }
